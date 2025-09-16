@@ -1,0 +1,57 @@
+alunos = []
+
+while True:
+    print("\nMenu:")
+    print("1 - Cadastrar aluno")
+    print("2 - Visualizar alunos")
+    print("3 - Aluno com a melhor média")
+    print("4 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        nome = input("Nome do aluno: ")
+        idade = int(input("Idade do aluno: "))
+        nota_matematica = float(input("Nota em Matemática: "))
+        nota_ciencias = float(input("Nota em Ciências: "))
+        nota_historia = float(input("Nota em História: "))
+
+        aluno = {
+            "nome": nome,
+            "idade": idade,
+            "notas": (nota_matematica, nota_ciencias, nota_historia)
+        }
+
+        alunos.append(aluno)
+        print("Aluno cadastrado com sucesso.")
+
+    elif opcao == "2":
+        if not alunos:
+            print("Nenhum aluno foi cadastrado.")
+        else:
+            for a in alunos:
+                media = sum(a["notas"]) / 3
+                print("\nNome:", a["nome"])
+                print("Idade:", a["idade"])
+                print("Matemática:", a["notas"][0])
+                print("Ciências:", a["notas"][1])
+                print("História:", a["notas"][2])
+                print("Média:", round(media, 2))
+
+    elif opcao == "3":
+        if not alunos:
+            print("Nenhum aluno foi cadastrado.")
+        else:
+            melhor = max(alunos, key=lambda x: sum(x["notas"]) / 3)
+            melhor_media = sum(melhor["notas"]) / 3
+            print("\nAluno com a melhor média:")
+            print("Nome:", melhor["nome"])
+            print("Idade:", melhor["idade"])
+            print("Notas:", melhor["notas"])
+            print("Média:", round(melhor_media, 2))
+
+    elif opcao == "4":
+        print("Encerrando o programa...")
+        break
+    else:
+        print("Opção inválida. Tente novamente.")
